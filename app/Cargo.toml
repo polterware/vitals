@@ -10,6 +10,11 @@ repository.workspace = true
 name = "vitals"
 path = "src/main.rs"
 
+[features]
+# `scripts/hot.sh` patches render code into the running app. gpui carries the whole cycle, so
+# the app turns it on and does nothing else. Leave it off in release builds.
+hot-reload = ["gpui/hot-reload"]
+
 [dependencies]
 gpui.workspace = true
 polterware-ui.workspace = true
